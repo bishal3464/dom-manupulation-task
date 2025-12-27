@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Daily Plan - DOM Project</title>
+    <style>
+        body {
+            background: #2f6ad9;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 420px;
+            margin: 80px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .input-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 16px;
+            background: #2f6ad9;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            background: #cfe6e9;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 6px;
+        }
+
+        .delete {
+            background: #1d2b8c;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="input-box">
+        <input type="text" id="taskInput" placeholder="Enter your plan">
+        <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList">
+        <li>
+            I will wake up at 8 in the morning
+            <button class="delete" onclick="removeTask(this)">🗑</button>
+        </li>
+        <li>
+            I will practice html for 1 hour
+            <button class="delete" onclick="removeTask(this)">🗑</button>
+        </li>
+        <li>
+            I will give time for 2 hours css
+            <button class="delete" onclick="removeTask(this)">🗑</button>
+        </li>
+        <li>
+            Then I will have breakfast
+            <button class="delete" onclick="removeTask(this)">🗑</button>
+        </li>
+    </ul>
+</div>
+
+<script>
+    function addTask() {
+        let input = document.getElementById("taskInput");
+        let taskText = input.value;
+
+        if (taskText === "") {
+            alert("Please enter a task");
+            return;
+        }
+
+        let li = document.createElement("li");
+        li.innerHTML = `
+            ${taskText}
+            <button class="delete" onclick="removeTask(this)">🗑</button>
+        `;
+
+        document.getElementById("taskList").appendChild(li);
+        input.value = "";
+    }
+
+    function removeTask(button) {
+        let li = button.parentElement;
+        li.remove();
+    }
+</script>
+
+</body>
+</html>
